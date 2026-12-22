@@ -1,0 +1,35 @@
+{
+    "name": "Butcher Shop",
+    "shortName": "Butcher Shop",
+    "tagline": "Quality Processing. From Farm to Table.",
+    "description": "Professional meat processing and quality products.",
+    "contact": {
+        "phone": "(000) 000-0000",
+        "email": "contact@example.com"
+    },
+    "address": {
+        "street": "123 Main Street",
+        "city": "City",
+        "state": "AR",
+        "zip": "00000",
+        "country": "United States"
+    },
+    "hours": [
+        {
+            "days": "Monday - Friday",
+            "hours": "8:00 AM - 5:00 PM"
+        },
+        {
+            "days": "Saturday",
+            "hours": "Closed"
+        },
+        {
+            "days": "Sunday",
+            "hours": "Closed"
+        }
+    ],
+    "socials": {
+        "facebook": "",
+        "instagram": ""
+    }
+}

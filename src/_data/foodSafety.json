@@ -1,0 +1,60 @@
+{
+    "priorities": [
+        {
+            "title": "Sanitation",
+            "description": "Clean facilities, equipment, and work surfaces are important parts of responsible meat processing.",
+            "icon": "sanitation"
+        },
+        {
+            "title": "Temperature Control",
+            "description": "Appropriate temperature management helps maintain product quality and reduce food safety risks.",
+            "icon": "temperature"
+        },
+        {
+            "title": "Safe Handling",
+            "description": "Proper handling practices help reduce contamination risks throughout the processing environment.",
+            "icon": "handling"
+        },
+        {
+            "title": "Quality Control",
+            "description": "Attention to detail throughout processing plays an important role in maintaining product quality.",
+            "icon": "quality"
+        },
+        {
+            "title": "Staff Awareness",
+            "description": "Understanding food safety responsibilities is an important part of working in a processing environment.",
+            "icon": "training"
+        },
+        {
+            "title": "Regulatory Compliance",
+            "description": "Understanding and following applicable regulatory requirements is essential to responsible business operations.",
+            "icon": "compliance"
+        }
+    ],
+    "faqs": [
+        {
+            "question": "Where can I find certification information?",
+            "answer": "Available public certification information will be listed on this page. You may also contact our team for additional information about applicable certifications and inspections."
+        },
+        {
+            "question": "How should I transport my meat products?",
+            "answer": "Keep refrigerated and frozen meat products appropriately chilled during transportation. An insulated cooler with sufficient ice or cold packs can help maintain safe temperatures. Contact our team for product-specific guidance."
+        },
+        {
+            "question": "Where can I learn more about safe meat storage and preparation?",
+            "answer": "The USDA Food Safety and Inspection Service provides consumer guidance regarding safe food handling, storage, and preparation.",
+            "link": {
+                "label": "USDA Food Safety Guidance",
+                "url": "https://www.fsis.usda.gov/food-safety"
+            }
+        },
+        {
+            "question": "Who can I contact with food safety questions?",
+            "answer": "Contact our team directly with questions about our processing services, products, or food safety information.",
+            "link": {
+                "label": "Contact Our Team",
+                "url": "/contact/"
+            }
+        }
+    ]
+}

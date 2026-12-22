@@ -1,0 +1,148 @@
+<footer class="site-footer">
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <!-- Business Information -->
+            <div class="footer-column footer-brand">
+
+                <a href="/" class="site-brand">
+
+                    <img
+                        src="/img/placeholder-400.webp"
+                        alt=""
+                        class="brand-logo"
+                        width="48"
+                        height="48"
+                    >
+
+                    <span class="brand-name">
+                        {{ business.name }}
+                    </span>
+
+                </a>
+
+                <p class="footer-description">
+                    {{ business.description }}
+                </p>
+
+            </div>
+
+            <!-- Quick Links -->
+            <div class="footer-column">
+
+                <h2 class="footer-heading">
+                    Quick Links
+                </h2>
+
+                <ul class="footer-links">
+
+                    {% for item in navigation %}
+
+                        <li>
+                            <a href="{{ item.url }}">
+                                {{ item.label }}
+                            </a>
+                        </li>
+
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            <!-- Contact Information -->
+            <div class="footer-column">
+
+                <h2 class="footer-heading">
+                    Contact Us
+                </h2>
+
+                <address class="footer-contact">
+
+                    <p>
+                        {{ business.address.street }}
+                        <br>
+                        {{ business.address.city }},
+                        {{ business.address.state }}
+                        {{ business.address.zip }}
+                    </p>
+
+                    <p>
+                        <a href="tel:{{ business.contact.phone }}">
+                            {{ business.contact.phone }}
+                        </a>
+                    </p>
+
+                    <p>
+                        <a href="mailto:{{ business.contact.email }}">
+                            {{ business.contact.email }}
+                        </a>
+                    </p>
+
+                </address>
+
+            </div>
+
+            <!-- Business Hours -->
+            <div class="footer-column">
+
+                <h2 class="footer-heading">
+                    Business Hours
+                </h2>
+
+                <dl class="footer-hours">
+
+                    {% for entry in business.hours %}
+
+                        <div class="hours-entry">
+                            <dt>{{ entry.days }}</dt>
+                            <dd>{{ entry.hours }}</dd>
+                        </div>
+
+                    {% endfor %}
+
+                </dl>
+
+            </div>
+
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+
+            <p>
+                &copy; {{ business.name }}.
+                All rights reserved.
+            </p>
+
+            <div class="footer-socials">
+
+                {% if business.socials.facebook %}
+                    <a
+                        href="{{ business.socials.facebook }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Facebook
+                    </a>
+                {% endif %}
+
+                {% if business.socials.instagram %}
+                    <a
+                        href="{{ business.socials.instagram }}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Instagram
+                    </a>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>

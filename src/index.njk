@@ -1,0 +1,418 @@
+---
+layout: layouts/base.njk
+title: Home
+description: Professional meat processing, quality products, and personalized customer service.
+permalink: /
+---
+
+<!-- Hero Section -->
+<section class="hero hero-home">
+
+    <div class="container hero-inner">
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+
+            <span class="eyebrow">
+                Local Roots. Quality Service.
+            </span>
+
+            <h1>
+                Quality Processing.
+                <span class="hero-accent">
+                    A Personal Approach.
+                </span>
+            </h1>
+
+            <p class="hero-description">
+                Professional meat processing built around
+                quality, care, and the individual needs
+                of our customers.
+            </p>
+
+            <div class="button-group">
+
+                <a href="/services/" class="button button-primary">
+                    Explore Our Services
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+
+                <a href="/contact/" class="button button-outline">
+                    Contact Us
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Hero Imagery -->
+        <div class="hero-visual">
+
+            <div class="hero-image">
+
+                <img
+                    src="/img/placeholder-800.webp"
+                    srcset="
+                        /img/placeholder-400.webp 400w,
+                        /img/placeholder-800.webp 800w
+                    "
+                    sizes="(max-width: 767px) 100vw, 45vw"
+                    alt=""
+                    fetchpriority="high"
+                    width="800"
+                    height="800"
+                >
+
+            </div>
+
+            <div class="hero-image-caption">
+
+                <strong>Rooted in Quality.</strong>
+
+                <span>
+                    Dedicated to our customers.
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Business Values -->
+<section class="trust-bar" aria-label="Our business values">
+
+    <div class="container trust-grid">
+
+        <div class="trust-item">
+
+            <h2>Family Owned</h2>
+
+            <p>
+                Personal service and community values.
+            </p>
+
+        </div>
+
+        <div class="trust-item">
+
+            <h2>Safety Focused</h2>
+
+            <p>
+                A commitment to responsible processing.
+            </p>
+
+        </div>
+
+        <div class="trust-item">
+
+            <h2>Quality Driven</h2>
+
+            <p>
+                Care and attention throughout the process.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Featured Services -->
+<section class="section section-services">
+
+    <div class="container">
+
+        <div class="section-heading section-heading-centered">
+
+            <span class="eyebrow">
+                What We Do
+            </span>
+
+            <h2>Our Services</h2>
+
+            <p>
+                Explore our processing services and discover
+                how we can help meet your needs.
+            </p>
+
+        </div>
+
+        <div class="card-grid">
+
+            {% for service in services %}
+
+                {% if service.featured %}
+
+                    <article class="service-card">
+
+                        <div class="card-image">
+
+                            <img
+                                src="{{ service.image }}"
+                                srcset="
+                                    {{ service.thumbnail }} 400w,
+                                    {{ service.image }} 800w
+                                "
+                                sizes="
+                                    (max-width: 640px) 100vw,
+                                    (max-width: 1024px) 50vw,
+                                    33vw
+                                "
+                                alt=""
+                                loading="lazy"
+                                width="800"
+                                height="800"
+                            >
+
+                        </div>
+
+                        <div class="card-content">
+
+                            <h3>{{ service.title }}</h3>
+
+                            <p>{{ service.description }}</p>
+
+                            <a
+                                href="/services/#{{ service.id }}"
+                                class="text-link"
+                            >
+                                Learn More
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endif %}
+
+            {% endfor %}
+
+        </div>
+
+        <div class="section-actions">
+
+            <a href="/services/" class="button button-outline">
+                View All Services
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- About the Business -->
+<section class="section section-alt section-about">
+
+    <div class="container split-layout">
+
+        <div class="split-image">
+
+            <img
+                src="/img/placeholder-800.webp"
+                srcset="
+                    /img/placeholder-400.webp 400w,
+                    /img/placeholder-800.webp 800w
+                "
+                sizes="(max-width: 768px) 100vw, 50vw"
+                alt=""
+                loading="lazy"
+                width="800"
+                height="800"
+            >
+
+        </div>
+
+        <div class="split-content">
+
+            <span class="eyebrow">
+                Our Story
+            </span>
+
+            <h2>A Business Built on Trust.</h2>
+
+            <p>
+                We believe quality meat processing begins
+                with a commitment to our customers,
+                our community, and the work we do.
+            </p>
+
+            <p>
+                As a family-owned business, we strive to
+                provide dependable service and a personalized
+                experience throughout every step of the process.
+            </p>
+
+            <a href="/about/" class="button button-primary">
+                More About Us
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Food Safety -->
+<section class="section section-safety">
+
+    <div class="container split-layout split-reverse">
+
+        <div class="split-image">
+
+            <img
+                src="/img/placeholder-800.webp"
+                srcset="
+                    /img/placeholder-400.webp 400w,
+                    /img/placeholder-800.webp 800w
+                "
+                sizes="(max-width: 768px) 100vw, 50vw"
+                alt=""
+                loading="lazy"
+                width="800"
+                height="800"
+            >
+
+        </div>
+
+        <div class="split-content">
+
+            <span class="eyebrow">
+                Our Commitment
+            </span>
+
+            <h2>Committed to Food Safety.</h2>
+
+            <p>
+                Food safety and responsible handling are
+                important parts of the meat processing experience.
+            </p>
+
+            <p>
+                Learn more about our processing practices,
+                facility standards, and certifications.
+            </p>
+
+            <a href="/food-safety/" class="button button-outline">
+                Certifications &amp; Food Safety
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Special Offers -->
+{% if offers and offers.length > 0 %}
+
+    <section class="section section-alt section-offers">
+
+        <div class="container">
+
+            <div class="section-heading section-heading-centered">
+
+                <span class="eyebrow">
+                    Current Promotions
+                </span>
+
+                <h2>Special Offers</h2>
+
+                <p>
+                    Explore our latest offers and promotions.
+                </p>
+
+            </div>
+
+            <div class="card-grid">
+
+                {% for offer in offers %}
+
+                    <article class="offer-card">
+
+                        <div class="card-image">
+
+                            <img
+                                src="{{ offer.image or '/img/placeholder-800.webp' }}"
+                                alt=""
+                                loading="lazy"
+                                width="800"
+                                height="800"
+                            >
+
+                        </div>
+
+                        <div class="card-content">
+
+                            <h3>{{ offer.title }}</h3>
+
+                            <p>{{ offer.description }}</p>
+
+                            {% if offer.price %}
+
+                                <p class="offer-price">
+                                    {{ offer.price }}
+                                </p>
+
+                            {% endif %}
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+            <div class="section-actions">
+
+                <a href="/services/#offers" class="button button-primary">
+                    View All Offers
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+{% endif %}
+
+
+<!-- Contact Call to Action -->
+<section class="cta-banner">
+
+    <div class="container cta-inner">
+
+        <div class="cta-content">
+
+            <h2>Ready to Get Started?</h2>
+
+            <p>
+                Get in touch with our team to discuss your
+                processing needs or learn more about our services.
+            </p>
+
+        </div>
+
+        <div class="cta-actions">
+
+            <a href="/contact/" class="button button-light">
+                Contact Our Team
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

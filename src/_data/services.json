@@ -1,0 +1,41 @@
+[
+    {
+        "id": "custom-processing",
+        "title": "Custom Processing",
+        "description": "Professional meat processing tailored to the individual needs of our customers.",
+        "details": [
+            "Our custom processing services are designed around the individual needs and preferences of our customers.",
+            "Contact our team to discuss available processing options, scheduling, and specific requirements."
+        ],
+        "features": [],
+        "image": "/img/placeholder-800.webp",
+        "thumbnail": "/img/placeholder-400.webp",
+        "featured": true
+    },
+    {
+        "id": "packaging",
+        "title": "Meat Packaging",
+        "description": "Carefully prepared and packaged meat products.",
+        "details": [
+            "We understand the importance of properly preparing and packaging meat products.",
+            "Our team can provide additional information about available packaging options and associated services."
+        ],
+        "features": [],
+        "image": "/img/placeholder-800.webp",
+        "thumbnail": "/img/placeholder-400.webp",
+        "featured": true
+    },
+    {
+        "id": "meat-products",
+        "title": "Meat Products",
+        "description": "Quality meat products prepared with care and attention to detail.",
+        "details": [
+            "Explore our available meat products and contact our team for additional information.",
+            "Product selection, pricing, and availability may vary."
+        ],
+        "features": [],
+        "image": "/img/placeholder-800.webp",
+        "thumbnail": "/img/placeholder-400.webp",
+        "featured": true
+    }
+]

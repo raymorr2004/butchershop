@@ -1,0 +1,479 @@
+---
+layout: layouts/base.njk
+title: Contact Us
+description: Contact our team for information about meat processing, products, scheduling, and availability.
+permalink: /contact/
+
+pageEyebrow: Get in Touch
+pageIntro: Have questions about our services, products, or availability? We'd love to hear from you.
+
+scripts:
+    - /js/contact.js
+---
+
+{% include "components/page-header.njk" %}
+
+
+<!-- Contact Section -->
+
+<section class="section section-contact">
+
+    <div class="container contact-layout">
+
+
+        <!-- Contact Form -->
+
+        <div class="form-panel">
+
+            <div class="form-heading">
+
+                <span class="eyebrow">
+                    Send a Message
+                </span>
+
+                <h2>How Can We Help?</h2>
+
+                <p>
+                    Complete the form below with your
+                    questions or inquiry.
+                </p>
+
+                <p class="form-required-note">
+                    Fields marked with an asterisk (*) are required.
+                </p>
+
+            </div>
+
+
+            <form
+                id="contact-form"
+                class="contact-form"
+                method="post"
+            >
+
+                <div class="form-grid">
+
+                    <!-- First Name -->
+
+                    <div class="form-group">
+
+                        <label for="first-name">
+                            First Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="first-name"
+                            name="firstName"
+                            autocomplete="given-name"
+                            maxlength="80"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Last Name -->
+
+                    <div class="form-group">
+
+                        <label for="last-name">
+                            Last Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="last-name"
+                            name="lastName"
+                            autocomplete="family-name"
+                            maxlength="80"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Email Address -->
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address *
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            maxlength="254"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- Phone Number -->
+
+                    <div class="form-group">
+
+                        <label for="phone">
+                            Phone Number
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            autocomplete="tel"
+                            maxlength="32"
+                        >
+
+                    </div>
+
+
+                    <!-- Inquiry Category -->
+
+                    <div class="form-group form-full">
+
+                        <label for="inquiry-category">
+                            Inquiry Category *
+                        </label>
+
+                        <select
+                            id="inquiry-category"
+                            name="category"
+                            required
+                        >
+
+                            <option value="">
+                                Select an inquiry category
+                            </option>
+
+                            <option value="general">
+                                General Inquiry
+                            </option>
+
+                            <optgroup label="Our Services">
+
+                                {% for service in services %}
+
+                                    <option value="{{ service.id }}">
+                                        {{ service.title }}
+                                    </option>
+
+                                {% endfor %}
+
+                            </optgroup>
+
+                            <optgroup label="Other Inquiries">
+
+                                <option value="scheduling">
+                                    Scheduling & Availability
+                                </option>
+
+                                <option value="pricing">
+                                    Pricing & Special Offers
+                                </option>
+
+                                <option value="food-safety">
+                                    Certifications & Food Safety
+                                </option>
+
+                                <option value="other">
+                                    Other
+                                </option>
+
+                            </optgroup>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Message -->
+
+                    <div class="form-group form-full">
+
+                        <label for="message">
+                            Message *
+                        </label>
+
+                        <textarea
+                            id="message"
+                            name="message"
+                            rows="7"
+                            maxlength="2000"
+                            placeholder="Tell us how we can help..."
+                            aria-describedby="message-count"
+                            required
+                        ></textarea>
+
+                        <div class="form-field-meta">
+
+                            <span class="form-help">
+                                Please do not include sensitive information.
+                            </span>
+
+                            <span
+                                id="message-count"
+                                class="character-count"
+                            >
+                                0 / 2000
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Form Submission -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                        disabled
+                    >
+                        Send Message
+
+                        {% set icon = "arrow-right" %}
+                        {% set iconSize = 18 %}
+                        {% include "components/icon.njk" %}
+
+                    </button>
+
+                    <p class="form-notice">
+                        Online submissions are currently unavailable.
+                        Please contact us by phone or email.
+                    </p>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- Contact Sidebar -->
+
+        <aside class="contact-sidebar">
+
+
+            <!-- Contact Information -->
+
+            <section class="contact-info-panel">
+
+                <h2>Contact Information</h2>
+
+
+                <div class="contact-info-list">
+
+                    <!-- Phone -->
+
+                    <div class="contact-info-item">
+
+                        <div class="contact-info-icon">
+
+                            {% set icon = "phone" %}
+                            {% set iconSize = 22 %}
+                            {% include "components/icon.njk" %}
+
+                        </div>
+
+                        <div class="contact-info-content">
+
+                            <h3>Phone</h3>
+
+                            <a href="tel:{{ business.contact.phone }}">
+                                {{ business.contact.phone }}
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Email -->
+
+                    <div class="contact-info-item">
+
+                        <div class="contact-info-icon">
+
+                            {% set icon = "mail" %}
+                            {% set iconSize = 22 %}
+                            {% include "components/icon.njk" %}
+
+                        </div>
+
+                        <div class="contact-info-content">
+
+                            <h3>Email</h3>
+
+                            <a href="mailto:{{ business.contact.email }}">
+                                {{ business.contact.email }}
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Address -->
+
+                    <div class="contact-info-item">
+
+                        <div class="contact-info-icon">
+
+                            {% set icon = "location" %}
+                            {% set iconSize = 22 %}
+                            {% include "components/icon.njk" %}
+
+                        </div>
+
+                        <div class="contact-info-content">
+
+                            <h3>Location</h3>
+
+                            <address>
+
+                                {{ business.contact.address.street }}
+                                <br>
+
+                                {{ business.contact.address.city }},
+                                {{ business.contact.address.state }}
+                                {{ business.contact.address.zip }}
+
+                            </address>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Business Hours -->
+
+            <section class="contact-hours-panel">
+
+                <div class="panel-heading">
+
+                    <div class="value-icon">
+
+                        {% set icon = "clock" %}
+                        {% set iconSize = 24 %}
+                        {% include "components/icon.njk" %}
+
+                    </div>
+
+                    <h2>Business Hours</h2>
+
+                </div>
+
+
+                <dl class="contact-hours">
+
+                    {% for entry in business.hours %}
+
+                        <div class="contact-hours-entry">
+
+                            <dt>{{ entry.days }}</dt>
+
+                            <dd>{{ entry.hours }}</dd>
+
+                        </div>
+
+                    {% endfor %}
+
+                </dl>
+
+                <p class="contact-hours-note">
+                    Contact our team to confirm availability
+                    and scheduling.
+                </p>
+
+            </section>
+
+
+            <!-- Service Information -->
+
+            <section class="contact-help-panel">
+
+                <h2>Looking for Service Information?</h2>
+
+                <p>
+                    Explore our processing services,
+                    products, and current offers.
+                </p>
+
+                <a href="/services/" class="text-link">
+                    View Our Services
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+
+            </section>
+
+        </aside>
+
+    </div>
+
+</section>
+
+
+<!-- Location Section -->
+
+<section class="section section-alt section-location">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                Find Us
+            </span>
+
+            <h2>Visit Our Location</h2>
+
+            <p>
+                Contact our team for directions,
+                scheduling, and additional information
+                before visiting.
+            </p>
+
+        </div>
+
+
+        <div class="location-panel">
+
+            <div class="location-placeholder">
+
+                {% set icon = "location" %}
+                {% set iconSize = 48 %}
+                {% include "components/icon.njk" %}
+
+                <h3>{{ business.name }}</h3>
+
+                <address>
+
+                    {{ business.contact.address.street }}
+                    <br>
+
+                    {{ business.contact.address.city }},
+                    {{ business.contact.address.state }}
+                    {{ business.contact.address.zip }}
+
+                </address>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

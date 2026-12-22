@@ -1,0 +1,70 @@
+<section class="page-header">
+
+    <div class="container page-header-inner">
+
+        <!-- Breadcrumb Navigation -->
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+
+            <ol>
+
+                <li>
+                    <a href="/">Home</a>
+                </li>
+
+                <li aria-current="page">
+                    {{ title }}
+                </li>
+
+            </ol>
+
+        </nav>
+
+
+        <!-- Page Introduction -->
+
+        <div class="page-header-content">
+
+            {% if pageEyebrow %}
+
+                <span class="eyebrow">
+                    {{ pageEyebrow }}
+                </span>
+
+            {% endif %}
+
+            <h1>{{ title }}</h1>
+
+            {% if pageIntro %}
+
+                <p class="page-intro">
+                    {{ pageIntro }}
+                </p>
+
+            {% endif %}
+
+
+            {% if pageActions %}
+
+                <div class="button-group">
+
+                    {% for action in pageActions %}
+
+                        <a
+                            href="{{ action.url }}"
+                            class="button {{ action.style or 'button-outline' }}"
+                        >
+                            {{ action.label }}
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>

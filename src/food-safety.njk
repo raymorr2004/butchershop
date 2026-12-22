@@ -1,0 +1,433 @@
+---
+layout: layouts/base.njk
+title: Certifications & Food Safety
+description: Learn about our commitment to food safety, responsible processing, and applicable certifications.
+permalink: /food-safety/
+
+pageEyebrow: Our Commitment
+pageIntro: Our commitment to responsible processing, food safety, and quality.
+
+pageActions:
+    - label: Food Safety
+      url: "#food-safety"
+      style: button-primary
+
+    - label: Certifications
+      url: "#certifications"
+      style: button-outline
+---
+
+{% include "components/page-header.njk" %}
+
+
+<!-- Food Safety Introduction -->
+
+<section class="section section-safety-intro">
+
+    <div class="container split-layout">
+
+        <div class="split-image">
+
+            <img
+                src="/img/placeholder-800.webp"
+                srcset="
+                    /img/placeholder-400.webp 400w,
+                    /img/placeholder-800.webp 800w
+                "
+                sizes="(max-width: 767px) 100vw, 50vw"
+                alt=""
+                width="800"
+                height="800"
+            >
+
+        </div>
+
+
+        <div class="split-content">
+
+            <span class="eyebrow">
+                Safety and Quality
+            </span>
+
+            <h2>Quality Begins With Care.</h2>
+
+            <p>
+                Food safety and responsible handling
+                are important parts of the meat
+                processing experience.
+            </p>
+
+            <p>
+                At {{ business.name }}, we recognize
+                the importance of maintaining customer
+                confidence through quality, care,
+                and responsible business practices.
+            </p>
+
+            <p>
+                We encourage our customers to contact
+                us with questions regarding our services,
+                processing practices, and applicable
+                food safety requirements.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Food Safety Priorities -->
+
+<section
+    class="section section-alt section-safety-priorities"
+    id="food-safety"
+>
+
+    <div class="container">
+
+        <div class="section-heading section-heading-centered">
+
+            <span class="eyebrow">
+                Responsible Processing
+            </span>
+
+            <h2>Food Safety Priorities</h2>
+
+            <p>
+                Important considerations for maintaining
+                food safety and product quality throughout
+                the meat processing environment.
+            </p>
+
+        </div>
+
+
+        <div class="card-grid">
+
+            {% for priority in foodSafety.priorities %}
+
+                <article class="value-card">
+
+                    <div class="value-icon">
+
+                        {% set icon = priority.icon %}
+                        {% include "components/icon.njk" %}
+
+                    </div>
+
+                    <h3>{{ priority.title }}</h3>
+
+                    <p>{{ priority.description }}</p>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Certifications and Inspections -->
+
+<section
+    class="section section-certifications"
+    id="certifications"
+>
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                Standards and Accountability
+            </span>
+
+            <h2>Certifications & Inspections</h2>
+
+            <p>
+                Information regarding applicable
+                certifications, inspections, and
+                regulatory documentation.
+            </p>
+
+        </div>
+
+
+        {% if certifications and certifications.length > 0 %}
+
+            <div class="certification-grid">
+
+                {% for certification in certifications %}
+
+                    <article
+                        class="certification-card"
+                        id="{{ certification.id }}"
+                    >
+
+                        <div class="certification-heading">
+
+                            {% if certification.image %}
+
+                                <img
+                                    src="{{ certification.image }}"
+                                    alt=""
+                                    class="certification-logo"
+                                    loading="lazy"
+                                    width="64"
+                                    height="64"
+                                >
+
+                            {% else %}
+
+                                <div class="value-icon">
+
+                                    {% set icon = "compliance" %}
+                                    {% include "components/icon.njk" %}
+
+                                </div>
+
+                            {% endif %}
+
+
+                            <div class="certification-title">
+
+                                <h3>{{ certification.title }}</h3>
+
+                                <p>{{ certification.issuer }}</p>
+
+                            </div>
+
+                        </div>
+
+
+                        <p class="certification-description">
+                            {{ certification.description }}
+                        </p>
+
+
+                        {% if certification.referenceNumber
+                            or certification.issuedDate
+                            or certification.expirationDate %}
+
+                            <dl class="certification-meta">
+
+                                {% if certification.referenceNumber %}
+
+                                    <div>
+                                        <dt>Reference Number</dt>
+                                        <dd>{{ certification.referenceNumber }}</dd>
+                                    </div>
+
+                                {% endif %}
+
+
+                                {% if certification.issuedDate %}
+
+                                    <div>
+                                        <dt>Date Issued</dt>
+                                        <dd>{{ certification.issuedDate }}</dd>
+                                    </div>
+
+                                {% endif %}
+
+
+                                {% if certification.expirationDate %}
+
+                                    <div>
+                                        <dt>Expiration Date</dt>
+                                        <dd>{{ certification.expirationDate }}</dd>
+                                    </div>
+
+                                {% endif %}
+
+                            </dl>
+
+                        {% endif %}
+
+
+                        {% if certification.document
+                            or certification.verificationUrl %}
+
+                            <div class="certification-actions">
+
+                                {% if certification.document %}
+
+                                    <a
+                                        href="{{ certification.document }}"
+                                        class="button button-outline"
+                                    >
+                                        View Document
+                                    </a>
+
+                                {% endif %}
+
+
+                                {% if certification.verificationUrl %}
+
+                                    <a
+                                        href="{{ certification.verificationUrl }}"
+                                        class="text-link"
+                                    >
+                                        Verify Information
+                                        <span aria-hidden="true">&rarr;</span>
+                                    </a>
+
+                                {% endif %}
+
+                            </div>
+
+                        {% endif %}
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="information-panel">
+
+                <div class="value-icon">
+
+                    {% set icon = "compliance" %}
+                    {% include "components/icon.njk" %}
+
+                </div>
+
+                <div class="information-content">
+
+                    <h3>Certification Information</h3>
+
+                    <p>
+                        Contact our team for information
+                        regarding applicable certifications,
+                        inspections, and regulatory documentation.
+                    </p>
+
+                    <a href="/contact/" class="text-link">
+                        Request Information
+                        <span aria-hidden="true">&rarr;</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- Frequently Asked Questions -->
+
+<section class="section section-alt section-faq" id="faq">
+
+    <div class="container">
+
+        <div class="section-heading section-heading-centered">
+
+            <span class="eyebrow">
+                Helpful Information
+            </span>
+
+            <h2>Frequently Asked Questions</h2>
+
+            <p>
+                Answers to common questions regarding
+                food safety and certification information.
+            </p>
+
+        </div>
+
+
+        <div class="faq-list">
+
+            {% for faq in foodSafety.faqs %}
+
+                <details class="faq-item">
+
+                    <summary class="faq-question">
+
+                        <span>{{ faq.question }}</span>
+
+                        <span class="faq-indicator">
+
+                            {% set icon = "chevron-down" %}
+                            {% set iconSize = 20 %}
+                            {% include "components/icon.njk" %}
+
+                        </span>
+
+                    </summary>
+
+
+                    <div class="faq-answer">
+
+                        <p>{{ faq.answer }}</p>
+
+                        {% if faq.link %}
+
+                            <a
+                                href="{{ faq.link.url }}"
+                                class="text-link"
+                            >
+                                {{ faq.link.label }}
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </details>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Contact Call to Action -->
+
+<section class="cta-banner">
+
+    <div class="container cta-inner">
+
+        <div class="cta-content">
+
+            <h2>Have Questions About Food Safety?</h2>
+
+            <p>
+                Contact our team for additional
+                information about our business,
+                processing services, and food safety.
+            </p>
+
+        </div>
+
+        <div class="cta-actions">
+
+            <a
+                href="/contact/?topic=food-safety"
+                class="button button-light"
+            >
+                Contact Our Team
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

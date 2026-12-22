@@ -1,0 +1,22 @@
+[
+    {
+        "label": "Home",
+        "url": "/"
+    },
+    {
+        "label": "Services & Offers",
+        "url": "/services/"
+    },
+    {
+        "label": "About Us",
+        "url": "/about/"
+    },
+    {
+        "label": "Food Safety",
+        "url": "/food-safety/"
+    },
+    {
+        "label": "Contact",
+        "url": "/contact/"
+    }
+]

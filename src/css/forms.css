@@ -1,0 +1,282 @@
+/* ==================================================
+   FORM PANELS
+   ================================================== */
+
+.form-panel {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-8);
+    padding: clamp(1.5rem, 4vw, 3rem);
+
+    background-color: var(--color-surface);
+
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-tan);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow-sm);
+}
+
+.form-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-3);
+}
+
+.form-heading h2 {
+    color: var(--color-charcoal);
+
+    font-size: clamp(1.5rem, 3vw, 2rem);
+
+    letter-spacing: -0.025em;
+}
+
+.form-heading p {
+    color: var(--color-text-muted);
+}
+
+.form-heading .form-required-note {
+    font-size: var(--font-size-xs);
+}
+
+
+/* ==================================================
+   FORM LAYOUT
+   ================================================== */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-8);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-5);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-2);
+}
+
+.form-full {
+    grid-column: 1 / -1;
+}
+
+
+/* ==================================================
+   FORM LABELS
+   ================================================== */
+
+.form-group label {
+    color: var(--color-charcoal);
+
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/* ==================================================
+   FORM INPUTS
+   ================================================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: var(--space-3) var(--space-4);
+
+    color: var(--color-text);
+    background-color: var(--color-surface);
+
+    font-family: inherit;
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-normal);
+
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+
+    transition:
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast),
+        background-color var(--transition-fast);
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.form-group textarea:hover {
+    border-color: var(--color-primary);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--color-primary);
+
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--color-text-muted);
+
+    opacity: 0.8;
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+    background-color: var(--color-background-alt);
+
+    opacity: 0.7;
+
+    cursor: not-allowed;
+}
+
+
+/* ==================================================
+   SELECT INPUTS
+   ================================================== */
+
+.form-group select {
+    appearance: none;
+
+    padding-right: var(--space-10);
+
+    background-image: url(
+        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2334566b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"
+    );
+
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 18px;
+
+    cursor: pointer;
+}
+
+
+/* ==================================================
+   TEXT AREAS
+   ================================================== */
+
+.form-group textarea {
+    min-height: 160px;
+
+    resize: vertical;
+}
+
+
+/* ==================================================
+   FORM FIELD INFORMATION
+   ================================================== */
+
+.form-field-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: var(--space-2);
+}
+
+.form-help,
+.character-count {
+    color: var(--color-text-muted);
+
+    font-size: var(--font-size-xs);
+}
+
+.character-count {
+    white-space: nowrap;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.character-count.at-limit {
+    color: var(--color-warning);
+
+    font-weight: var(--font-weight-semibold);
+}
+
+
+/* ==================================================
+   FORM VALIDATION
+   ================================================== */
+
+.form-group input:user-invalid,
+.form-group select:user-invalid,
+.form-group textarea:user-invalid {
+    border-color: var(--color-error);
+}
+
+.form-error {
+    color: var(--color-error);
+
+    font-size: var(--font-size-sm);
+}
+
+
+/* ==================================================
+   FORM ACTIONS
+   ================================================== */
+
+.form-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-4);
+}
+
+.form-notice {
+    width: 100%;
+
+    padding: var(--space-4);
+
+    color: var(--color-text-muted);
+    background-color: var(--color-background-alt);
+
+    font-size: var(--font-size-sm);
+
+    border-left: 3px solid var(--color-tan);
+    border-radius: var(--radius-sm);
+}
+
+
+/* ==================================================
+   RESPONSIVE FORMS
+   ================================================== */
+
+@media (min-width: 640px) {
+
+    .form-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 639px) {
+
+    .form-actions .button {
+        width: 100%;
+    }
+
+}

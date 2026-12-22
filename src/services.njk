@@ -1,0 +1,279 @@
+---
+layout: layouts/base.njk
+title: Services & Offers
+description: Explore our meat processing services, products, and current special offers.
+permalink: /services/
+
+pageEyebrow: What We Offer
+pageIntro: Explore our processing services, meat products, and current special offers.
+
+pageActions:
+    - label: Our Services
+      url: "#services"
+      style: button-primary
+
+    - label: Current Offers
+      url: "#offers"
+      style: button-outline
+---
+
+{% include "components/page-header.njk" %}
+
+
+<!-- Services Section -->
+
+<section class="section section-service-list" id="services">
+
+    <div class="container">
+
+        <div class="section-heading">
+
+            <span class="eyebrow">
+                Professional Processing
+            </span>
+
+            <h2>Our Services</h2>
+
+            <p>
+                Learn more about our services and how
+                we can assist with your processing needs.
+            </p>
+
+        </div>
+
+
+        <div class="service-list">
+
+            {% for service in services %}
+
+                <article
+                    class="service-detail{% if loop.index % 2 == 0 %} service-detail-reverse{% endif %}"
+                    id="{{ service.id }}"
+                >
+
+                    <!-- Service Image -->
+
+                    <div class="service-detail-image">
+
+                        <img
+                            src="{{ service.image }}"
+                            {% if service.thumbnail %}
+                                srcset="
+                                    {{ service.thumbnail }} 400w,
+                                    {{ service.image }} 800w
+                                "
+                                sizes="(max-width: 767px) 100vw, 40vw"
+                            {% endif %}
+                            alt="{{ service.imageAlt or '' }}"
+                            loading="lazy"
+                            width="800"
+                            height="800"
+                        >
+
+                    </div>
+
+
+                    <!-- Service Information -->
+
+                    <div class="service-detail-content">
+
+                        <h3>{{ service.title }}</h3>
+
+                        <p class="service-summary">
+                            {{ service.description }}
+                        </p>
+
+
+                        {% for paragraph in service.details %}
+
+                            <p>{{ paragraph }}</p>
+
+                        {% endfor %}
+
+
+                        {% if service.features and service.features.length > 0 %}
+
+                            <ul class="feature-list">
+
+                                {% for feature in service.features %}
+
+                                    <li>{{ feature }}</li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        {% endif %}
+
+
+                        <a
+                            href="/contact/?service={{ service.id | urlencode }}"
+                            class="text-link"
+                        >
+                            Contact Us About This Service
+                            <span aria-hidden="true">&rarr;</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Current Offers -->
+
+<section class="section section-alt section-offers" id="offers">
+
+    <div class="container">
+
+        <div class="section-heading section-heading-centered">
+
+            <span class="eyebrow">
+                Special Offers
+            </span>
+
+            <h2>Current Offers</h2>
+
+            <p>
+                Explore our current promotions and
+                special offers when available.
+            </p>
+
+        </div>
+
+
+        {% if offers and offers.length > 0 %}
+
+            <div class="card-grid">
+
+                {% for offer in offers %}
+
+                    <article class="offer-card">
+
+                        {% if offer.image %}
+
+                            <div class="card-image">
+
+                                <img
+                                    src="{{ offer.image }}"
+                                    alt="{{ offer.imageAlt or '' }}"
+                                    loading="lazy"
+                                    width="800"
+                                    height="800"
+                                >
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="card-content">
+
+                            <h3>{{ offer.title }}</h3>
+
+                            <p>{{ offer.description }}</p>
+
+                            {% if offer.price %}
+
+                                <p class="offer-price">
+                                    {{ offer.price }}
+                                </p>
+
+                            {% endif %}
+
+                            {% if offer.terms %}
+
+                                <p class="offer-terms">
+                                    {{ offer.terms }}
+                                </p>
+
+                            {% endif %}
+
+                            <a
+                                href="/contact/"
+                                class="text-link"
+                            >
+                                Inquire About This Offer
+                                <span aria-hidden="true">&rarr;</span>
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="36"
+                    height="36"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <path d="M20 13.5 13.5 20a2 2 0 0 1-2.8 0L3 12.3V3h9.3l7.7 7.7a2 2 0 0 1 0 2.8Z"/>
+                    <circle cx="7.5" cy="7.5" r="1"/>
+                </svg>
+
+                <h3>No Current Offers</h3>
+
+                <p>
+                    Check back for future promotions
+                    and special offers.
+                </p>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- Contact Call to Action -->
+
+<section class="cta-banner">
+
+    <div class="container cta-inner">
+
+        <div class="cta-content">
+
+            <h2>Have Questions?</h2>
+
+            <p>
+                Contact our team to learn more about
+                our services, availability, and pricing.
+            </p>
+
+        </div>
+
+        <div class="cta-actions">
+
+            <a href="/contact/" class="button button-light">
+                Contact Our Team
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

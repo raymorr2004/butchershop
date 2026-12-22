@@ -1,0 +1,1026 @@
+/* ==================================================
+   SITE STRUCTURE
+   ================================================== */
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.site-main {
+    flex: 1;
+    min-width: 0;
+}
+
+
+/* ==================================================
+   CONTAINERS
+   ================================================== */
+
+.container {
+    width: 100%;
+    max-width: var(--container-width);
+
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+.container-narrow {
+    width: 100%;
+    max-width: var(--container-narrow);
+
+    margin-inline: auto;
+    padding-inline: var(--container-padding);
+}
+
+
+/* ==================================================
+   SECTIONS
+   ================================================== */
+
+.section {
+    padding-block: var(--section-padding);
+}
+
+.section-alt {
+    background-color: var(--color-background-alt);
+}
+
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-3);
+    margin-bottom: var(--space-10);
+}
+
+.section-heading p {
+    max-width: 65ch;
+    color: var(--color-text-muted);
+}
+
+.section-heading-centered {
+    align-items: center;
+    text-align: center;
+
+    max-width: var(--container-narrow);
+    margin-inline: auto;
+}
+
+.section-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-4);
+    margin-top: var(--space-10);
+}
+
+
+/* ==================================================
+   HEADER LAYOUT
+   ================================================== */
+
+.header-inner {
+    position: relative;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: var(--header-height);
+    gap: var(--space-3);
+}
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    gap: var(--space-3);
+}
+
+.primary-navigation {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+}
+
+.primary-navigation[hidden] {
+    display: none;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    gap: var(--space-1);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-3);
+}
+
+
+/* ==================================================
+   HERO LAYOUT
+   ================================================== */
+
+.hero {
+    position: relative;
+}
+
+.hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: var(--space-8);
+    padding-block: var(--section-padding);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    gap: var(--space-6);
+}
+
+.hero-description {
+    max-width: 55ch;
+}
+
+.hero-visual {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.hero-image {
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-image-caption {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-1);
+    padding: var(--space-5);
+}
+
+
+/* ==================================================
+   BUTTON GROUPS
+   ================================================== */
+
+.button-group {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: var(--space-3);
+}
+
+
+/* ==================================================
+   TRUST BAR
+   ================================================== */
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    gap: var(--space-6);
+}
+
+.trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   CARD GRIDS
+   ================================================== */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-6);
+}
+
+.card-grid > * {
+    min-width: 0;
+}
+
+.card-image {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+
+    gap: var(--space-3);
+}
+
+
+/* ==================================================
+   SPLIT LAYOUTS
+   ================================================== */
+
+.split-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: var(--space-8);
+}
+
+.split-image {
+    min-width: 0;
+    overflow: hidden;
+
+    aspect-ratio: 4 / 3;
+}
+
+.split-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.split-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+    gap: var(--space-4);
+}
+
+.split-content p {
+    max-width: 65ch;
+}
+
+
+/* ==================================================
+   CALL TO ACTION
+   ================================================== */
+
+.cta-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-6);
+}
+
+.cta-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3);
+}
+
+.cta-content p {
+    max-width: 65ch;
+}
+
+.cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+
+    gap: var(--space-3);
+}
+
+
+/* ==================================================
+   FOOTER LAYOUT
+   ================================================== */
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-6);
+}
+
+.footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    gap: var(--space-3);
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+
+    list-style: none;
+
+    padding: 0;
+    margin: 0;
+
+    gap: var(--space-2);
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-2);
+
+    overflow-wrap: anywhere;
+}
+
+.footer-hours {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+
+    gap: var(--space-3);
+}
+
+.hours-entry {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-1);
+}
+
+.hours-entry dd {
+    margin: 0;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3);
+
+    margin-top: var(--space-8);
+    padding-top: var(--space-5);
+}
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: var(--space-4);
+}
+
+/* ==================================================
+   PAGE HEADER LAYOUT
+   ================================================== */
+
+.page-header-inner {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-8);
+
+    padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.page-header-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    max-width: var(--container-narrow);
+
+    gap: var(--space-4);
+}
+
+.page-header-content .button-group {
+    margin-top: var(--space-2);
+}
+
+
+/* ==================================================
+   BREADCRUMB LAYOUT
+   ================================================== */
+
+.breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: var(--space-2);
+
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+.breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+
+    gap: var(--space-2);
+}
+
+
+/* ==================================================
+   SERVICE DETAIL LAYOUT
+   ================================================== */
+
+.service-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-8);
+}
+
+.service-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    overflow: hidden;
+}
+
+.service-detail-image {
+    min-width: 0;
+
+    aspect-ratio: 4 / 3;
+
+    overflow: hidden;
+}
+
+.service-detail-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.service-detail-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    min-width: 0;
+
+    gap: var(--space-4);
+
+    padding: clamp(1.5rem, 4vw, 3rem);
+}
+
+
+/* ==================================================
+   EMPTY STATE LAYOUT
+   ================================================== */
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    max-width: var(--container-narrow);
+
+    gap: var(--space-3);
+
+    margin-inline: auto;
+    padding: clamp(2rem, 5vw, 4rem);
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   RESPONSIVE SERVICE DETAILS
+   ================================================== */
+
+@media (min-width: 768px) {
+
+    .service-detail {
+        grid-template-columns:
+            minmax(0, 2fr)
+            minmax(0, 3fr);
+    }
+
+    .service-detail-image {
+        aspect-ratio: auto;
+        min-height: 320px;
+    }
+
+    .service-detail-reverse {
+        grid-template-columns:
+            minmax(0, 3fr)
+            minmax(0, 2fr);
+    }
+
+    .service-detail-reverse .service-detail-image {
+        order: 2;
+    }
+
+    .service-detail-reverse .service-detail-content {
+        order: 1;
+    }
+
+}
+
+/* ==================================================
+   CERTIFICATION LAYOUT
+   ================================================== */
+
+.certification-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: var(--space-6);
+}
+
+.certification-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-5);
+    padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.certification-heading {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-4);
+}
+
+.certification-title {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-1);
+}
+
+.certification-meta {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-3);
+
+    margin: 0;
+    padding-block: var(--space-4);
+}
+
+.certification-meta > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+
+    gap: var(--space-2);
+}
+
+.certification-meta dd {
+    margin: 0;
+
+    overflow-wrap: anywhere;
+}
+
+.certification-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: var(--space-4);
+
+    margin-top: auto;
+}
+
+
+/* ==================================================
+   INFORMATION PANEL LAYOUT
+   ================================================== */
+
+.information-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-5);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.information-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-width: 0;
+
+    gap: var(--space-3);
+}
+
+
+/* ==================================================
+   FAQ LAYOUT
+   ================================================== */
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+
+    max-width: var(--container-narrow);
+
+    gap: var(--space-3);
+
+    margin-inline: auto;
+}
+
+.faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: var(--space-4);
+    padding: var(--space-5);
+}
+
+.faq-indicator {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.faq-answer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: var(--space-3);
+
+    padding:
+        0
+        var(--space-5)
+        var(--space-5);
+}
+
+
+/* ==================================================
+   RESPONSIVE FOOD SAFETY LAYOUT
+   ================================================== */
+
+@media (min-width: 640px) {
+
+    .information-panel {
+        flex-direction: row;
+    }
+
+}
+
+@media (min-width: 768px) {
+
+    .certification-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ==================================================
+   CONTACT PAGE LAYOUT
+   ================================================== */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    align-items: start;
+
+    gap: var(--space-8);
+}
+
+.contact-sidebar {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-6);
+}
+
+
+/* ==================================================
+   CONTACT INFORMATION LAYOUT
+   ================================================== */
+
+.contact-info-panel,
+.contact-hours-panel,
+.contact-help-panel {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-5);
+    padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.contact-info-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: var(--space-6);
+}
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+
+    gap: var(--space-4);
+}
+
+.contact-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+}
+
+.contact-info-content {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+
+    gap: var(--space-1);
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================================================
+   BUSINESS HOURS LAYOUT
+   ================================================== */
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+
+    gap: var(--space-4);
+}
+
+.contact-hours {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+}
+
+.contact-hours-entry {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+
+    gap: var(--space-2);
+
+    padding-block: var(--space-3);
+}
+
+.contact-hours-entry dd {
+    margin: 0;
+}
+
+
+/* ==================================================
+   LOCATION LAYOUT
+   ================================================== */
+
+.location-panel {
+    overflow: hidden;
+}
+
+.location-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 280px;
+
+    gap: var(--space-3);
+    padding: var(--space-8);
+
+    text-align: center;
+}
+
+
+/* ==================================================
+   RESPONSIVE CONTACT LAYOUT
+   ================================================== */
+
+@media (min-width: 768px) {
+
+    .contact-layout {
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(0, 1fr);
+    }
+
+}
+
+@media (min-width: 1024px) {
+
+    .contact-layout {
+        grid-template-columns:
+            minmax(0, 1.7fr)
+            minmax(0, 1fr);
+
+        gap: var(--space-10);
+    }
+
+}
+
+/* ==================================================
+   SMALL TABLETS — 640px+
+   ================================================== */
+
+@media (min-width: 640px) {
+
+    .card-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .footer-bottom {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+}
+
+
+/* ==================================================
+   TABLETS — 768px+
+   ================================================== */
+
+@media (min-width: 768px) {
+
+    .trust-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .split-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: var(--space-12);
+    }
+
+    .split-reverse .split-image {
+        order: 2;
+    }
+
+    .split-reverse .split-content {
+        order: 1;
+    }
+
+    .cta-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .hero-inner {
+    grid-template-columns:
+        minmax(0, 1.15fr)
+        minmax(0, 1fr);
+
+    gap: var(--space-12);
+}
+
+.hero-image {
+    aspect-ratio: 4 / 5;
+}
+
+}
+
+
+/* ==================================================
+   DESKTOP NAVIGATION — 1024px+
+   ================================================== */
+
+@media (min-width: 1024px) {
+
+    .header-inner {
+        flex-wrap: nowrap;
+    }
+
+    .primary-navigation {
+        flex: 1;
+        flex-direction: row;
+        align-items: center;
+
+        width: auto;
+
+        gap: var(--space-6);
+        padding-bottom: 0;
+    }
+
+    .nav-links {
+        flex: 1;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+
+        gap: var(--space-5);
+    }
+
+    .nav-actions {
+        flex-shrink: 0;
+    }
+
+    .hero-inner {
+    gap: var(--space-16);
+}
+
+.hero-image {
+    aspect-ratio: 1 / 1;
+}
+
+}
+
+
+/* ==================================================
+   LARGE DESKTOP — 1200px+
+   ================================================== */
+
+@media (min-width: 1200px) {
+
+    .nav-links {
+        gap: var(--space-8);
+    }
+
+    .footer-grid {
+        gap: var(--space-8);
+    }
+
+}
